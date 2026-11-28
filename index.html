@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dard-e-Semester 🥀 | AI Ghalib & Jaun Elia Generator</title>
+<meta name="description" content="Jab Ghalib aur Jaun Elia ko University ka Dard Ho Jaye... Funny Roman Urdu shayari for Pakistani students.">
+<meta property="og:title" content="Dard-e-Semester 🥀">
+<meta property="og:description" content="Ghalib, Jaun Elia aur Iqbal ki university museebat par shayari. Irshad Farmayein!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#2b090e;--velvet:#1a0612;--gold:#d4af37;--cream:#fdf6e3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;color:var(--cream);min-height:100vh;
+background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.18),transparent 55%),linear-gradient(160deg,var(--maroon),var(--velvet));padding:20px 14px 60px;overflow-x:hidden}
+.petal{position:fixed;top:-40px;pointer-events:none;z-index:0;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto}
+header{text-align:center;margin:16px 0 22px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3.2rem);color:var(--gold);text-shadow:0 0 18px rgba(212,175,55,.5)}
+header p{opacity:.85;margin-top:6px;font-size:.95rem}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:18px;backdrop-filter:blur(6px)}
+label{display:block;font-size:.8rem;color:var(--gold);margin:12px 0 6px;letter-spacing:.05em}
+input[type=text],select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.35);color:var(--cream);font:inherit}
+select option{background:var(--velvet)}
+.poets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.poets input{display:none}
+.poets span{display:block;text-align:center;padding:10px 4px;border:1px solid rgba(212,175,55,.5);border-radius:10px;font-size:.8rem;cursor:pointer;transition:.2s}
+.poets input:checked+span{background:var(--gold);color:var(--maroon);font-weight:600}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:12px;padding:12px 16px;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.gold{width:100%;margin-top:18px;font-size:1.1rem;color:var(--maroon);background:linear-gradient(135deg,#f3d77a,var(--gold),#a8841c);box-shadow:0 0 22px rgba(212,175,55,.5)}
+#card{display:none;margin-top:24px}
+.frame{background:var(--cream);color:#3b1a1f;padding:10px;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.inner{border:3px double var(--gold);padding:26px 18px 18px;text-align:center;position:relative;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(212,175,55,.05) 12px 24px)}
+.inner::before,.inner::after{content:"❦";position:absolute;color:var(--gold);font-size:1.3rem;top:4px}
+.inner::before{left:10px}.inner::after{right:10px}
+.icon{font-size:2.4rem}.pname{font-family:'Playfair Display',serif;font-weight:800;color:#7a1a24;margin-bottom:12px}
+#shayari{font-family:'Playfair Display',serif;font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.8;min-height:90px;white-space:pre-line}
+.fade{animation:fade .9s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ded{margin-top:14px;font-style:italic;font-size:.9rem}
+.wm{margin-top:10px;font-size:.65rem;opacity:.55;letter-spacing:.06em}
+.shake{animation:shake .6s}
+@keyframes shake{20%{transform:rotate(-2deg)}40%{transform:rotate(2deg)}60%{transform:rotate(-1.5deg)}80%{transform:rotate(1.5deg)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.row .btn{flex:1 1 140px;background:rgba(255,255,255,.1);color:var(--cream);border:1px solid rgba(212,175,55,.5)}
+.row .wa{background:#25d366;color:#052e16;border:0}
+.counter{text-align:center;margin-top:14px;color:var(--gold)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--maroon);padding:12px 18px;border-radius:30px;font-weight:600;z-index:50;transition:.35s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.burst{position:fixed;font-size:1.6rem;pointer-events:none;z-index:40;animation:pop 1.4s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Dard-e-Semester 🥀</h1>
+    <p>Jab Ghalib aur Jaun Elia ko University ka Dard Ho Jaye... 📚☕😭</p>
+  </header>
+
+  <section class="panel">
+    <label for="name">Student ka Naam (optional) 🎓</label>
+    <input type="text" id="name" maxlength="30" placeholder="Ek Bechara Student">
+
+    <label>Shayar Chunein 🎤</label>
+    <div class="poets">
+      <label><input type="radio" name="poet" value="ghalib" checked><span>🎩 Ghalib</span></label>
+      <label><input type="radio" name="poet" value="jaun"><span>🥀 Jaun Elia</span></label>
+      <label><input type="radio" name="poet" value="iqbal"><span>🦅 Iqbal</span></label>
+    </div>
+
+    <label for="cat">University Museebat 😭</label>
+    <select id="cat">
+      <option value="attendance">Attendance Short (75% ka Azab)</option>
+      <option value="exam">Exam Ki Raat (Zero Preparation)</option>
+      <option value="cgpa">CGPA & Result Ka Khauf</option>
+      <option value="group">Group Project Mein Dhoka</option>
+      <option value="canteen">Canteen Ki Biryani & Udhaar 🍛</option>
+      <option value="viva">Viva & Teacher Ka Gussa</option>
+    </select>
+
+    <button class="btn gold" id="gen">Irshad Farmayein! 🎤</button>
+  </section>
+
+  <section id="card">
+    <div class="frame" id="frame"><div class="inner">
+      <div class="icon" id="icon">🎩</div>
+      <div class="pname" id="pname">Mirza Ghalib</div>
+      <div id="shayari"></div>
+      <div class="ded" id="ded"></div>
+      <div class="wm">Generated at Dard-e-Semester.vercel.app</div>
+    </div></div>
+    <div class="row">
+      <button class="btn" id="wah">Wah-Wah! 👏</button>
+      <button class="btn" id="uth">Uth Ja Bhai Paper Hai! ⏰</button>
+    </div>
+    <p class="counter">Daad (Applause): <b id="daad">0</b> 👏</p>
+    <div class="row">
+      <button class="btn" id="copy">Copy Shayari 📋</button>
+      <button class="btn wa" id="share">Share on WhatsApp 📱</button>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+/* ---------- Shayari Database: DB[poet][category] = [ [line1, line2, ...], ... ] ---------- */
+const DB = {
+ghalib:{
+ attendance:[
+  ["Hum ko maloom hai attendance ki haqeeqat lekin","Dil ke khush rakhne ko 'proxy' yeh khayal achha hai"],
+  ["Na tha kuch toh khuda tha, kuch na hota toh khuda hota","Duboya mujh ko 74% ne, 75 hota toh kya hota"]],
+ exam:[
+  ["Hazaaron khwahishein aisi ke har khwahish pe dam nikle","Bohat nikle mere arman, lekin syllabus ke kam nikle"],
+  ["Imtehan ne Ghalib nikamma kar diya","Warna hum bhi aadmi thay 'A' grade ke"]],
+ cgpa:[
+  ["Yeh na thi hamari qismat ke CGPA yaar hota","Agar aur jeete rehte, yahi intezar hota"],
+  ["Dil hi toh hai na sang-o-khisht, dard se bhar na aaye kyun","Result lagega hazaar baar, koi hamein rulaye kyun"]],
+ group:[
+  ["Un ke dekhe se jo aa jati hai munh par raunaq","Woh samajhte hain ke assignment hum ne banayi hai"],
+  ["Hum ne chaha tha ke group mein sab kaam karenge ek saath","Rahe hum akele, naam sab ka likha gaya"]],
+ canteen:[
+  ["Dil-e-nadaan tujhe hua kya hai","Udhaar ki biryani, ab hisaab kya hai"],
+  ["Hum ko canteen walay se udhaar ki hai ummeed","Jo nahi jaante ke udhaar kya hai"]],
+ viva:[
+  ["Ek hi sawal ne kar diya Ghalib ko khamosh","Warna zubaan mein hamari bhi tha kuch asar"],
+  ["Sir ne puchha: 'Bolo, kya jaante ho?'","Hum ne kaha: 'Kuch nahi, bas aap ki nazar-e-karam hai'"]]},
+jaun:{
+ attendance:[
+  ["Meri attendance ka haal na poochho dost","Main wahan tha hi nahi jahan mera naam likha tha"],
+  ["Teacher ne register mein 'absent' likh diya mujhe","Maine khud ko dhoondha, main toh bistar mein tha"]],
+ exam:[
+  ["Kitabein khol kar dekhi toh yeh ehsaas hua Jaun","Ke syllabus toh wohi hai jo hum ne chhor diya tha"],
+  ["Raat ke teen baje yeh maloom hua mujh ko","Ke kitaab se dosti ab bohat der se hai"]],
+ cgpa:[
+  ["Bohat nazdeek aati ja rahi ho","Bichharne ka irada kar liya kya? (To my 3.0 CGPA)"],
+  ["Hum ne apne sab nambar ginay lekin","Sirf CGPA ne hi ginti mein nahi aane diya"]],
+ group:[
+  ["Group ke chaar log the, kaam sirf main ne kiya","Aur presentation mein sab ne 'hum' kaha"],
+  ["Jo saath rahe woh kaam chhor gaye","Jo kaam kiya uska naam kisi aur ke saath aaya"]],
+ canteen:[
+  ["Biryani ki plate par toot pare yun dost mere","Jaise sadiyon se koi bhooka parinda ho"],
+  ["Mera udhaar bhi ek tarah ki mohabbat hai","Jo har mahine chukane se pehle badh jati hai"]],
+ viva:[
+  ["Sawal poochha gaya, jawab maine dil se diya","Dil se jo diya woh syllabus mein nahi tha"],
+  ["Mujh ko yeh viva ek azab lagta hai","Jis mein sirf sawal hote hain, sukoon nahi"]]},
+iqbal:{
+ attendance:[
+  ["Khudi ko kar buland itna ke har class se pehle","Khuda khud pooche bata, teri attendance kya hai"],
+  ["Tu shaheen hai, parwaz hai kaam tera","Par 75% bhi toh hai imtehan tera"]],
+ exam:[
+  ["Sitaron se aage jahan aur bhi hain","Abhi semester mein imtehan aur bhi hain"],
+  ["Lab pe aati hai dua ban ke tamanna meri","Zindagi mere 'pass' ki surat ho khudaya meri"]],
+ cgpa:[
+  ["Yaqeen muhkam, amal paiham, mohabbat fatih-e-aalam","Magar CGPA ka matlab? Bas ek aur semester ka gham"],
+  ["Tu ne kya dekha nahi result ka woh manzar","Jis mein shaheen bhi kabootar nazar aaya"]],
+ group:[
+  ["Afraad ke haathon mein hai group ki taqdeer","Magar kaam hamesha ek hi karta hai, afsos!"],
+  ["Mil kar chalo toh manzil aasan hai","Group project mein 'mil kar' ka matlab: ek karega, baqi seen karega"]],
+ canteen:[
+  ["Bhook mein jo kuch bhi mile, shukr kar bande","Biryani mil jaye toh, hazaar shukr kar bande"],
+  ["Tere samose ka jawab nahi, ae canteen","Tera udhaar bhi kisi ibadat se kam nahi"]],
+ viva:[
+  ["Khudi ko kar buland itna ke viva se pehle","Khud sir poochhein bata, tera sawal kya hai"],
+  ["Sitaron ki tarah chamak teacher ke saamne","Magar sawal aaye toh chup ka roza rakh le"]]}
+};
+const POETS = {ghalib:["🎩","Mirza Ghalib"], jaun:["🥀","Jaun Elia"], iqbal:["🦅","Allama Iqbal"]};
+const WAH = ["Mukarrar! Mukarrar! 🎉","Ghalib ro pare yeh sun kar! 😭","Subhan Allah, kya dard hai! 🥀","Hazrat, kya kehne! 👏","Class ki neend udd gayi is par! ☕"];
+const UTH = ["Subah 8 baje paper hai, shayari chhoro aur notes parho! 📚","Bhai, Jaun ban kar CGPA nahi barhta! 🎓","Shayar baad mein bannaa, pehle semester clear kar! ⏰","Chai peeni hai toh notes ke saath pee! ☕"];
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const used = {}; // tracks shown couplets so they don't repeat until exhausted
+let current = "";
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove("show"),2200)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* Floating rose petals in the background */
+for(let i=0;i<14;i++){const p=document.createElement("div");p.className="petal";p.textContent=pick(["🌹","🥀","🌸"]);
+ p.style.left=Math.random()*100+"vw";p.style.fontSize=(14+Math.random()*14)+"px";
+ p.style.animationDuration=(9+Math.random()*10)+"s";p.style.animationDelay=(-Math.random()*15)+"s";document.body.appendChild(p)}
+
+/* Burst of emojis from the centre of the screen */
+function burst(list){for(let i=0;i<26;i++){const b=document.createElement("div");b.className="burst";b.textContent=pick(list);
+ b.style.left="50vw";b.style.top="55vh";b.style.setProperty("--x",(Math.random()*500-250)+"px");b.style.setProperty("--y",(Math.random()*-450-50)+"px");
+ document.body.appendChild(b);setTimeout(()=>b.remove(),1500)}}
+
+/* ---------- Generate ---------- */
+function generate(){
+  const poet=document.querySelector('input[name=poet]:checked').value, cat=$("cat").value, key=poet+"|"+cat;
+  const pool=DB[poet][cat]; used[key]=used[key]||[];
+  if(used[key].length>=pool.length) used[key]=[]; // all shown, start a fresh round
+  const fresh=pool.map((_,i)=>i).filter(i=>!used[key].includes(i));
+  const idx=pick(fresh); used[key].push(idx);
+  current=pool[idx].join("\n");
+  const name=$("name").value.trim()||"Ek Bechara Student";
+  $("icon").textContent=POETS[poet][0]; $("pname").textContent=POETS[poet][1];
+  $("ded").textContent="Dedicated to: "+name;
+  const s=$("shayari"); s.textContent=current; s.classList.remove("fade"); void s.offsetWidth; s.classList.add("fade");
+  $("card").style.display="block";
+  $("card").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function fullText(){return current+"\n\n— "+$("pname").textContent+" ("+$("ded").textContent+")\n\n😂 Tum bhi apni museebat par shayari banao: https://dard-e-semester.vercel.app"}
+
+/* ---------- Events ---------- */
+$("gen").onclick=generate;
+let count=0; try{count=+localStorage.getItem("daad")||0}catch(e){} $("daad").textContent=count;
+$("wah").onclick=()=>{count++;$("daad").textContent=count;try{localStorage.setItem("daad",count)}catch(e){}
+ burst(["🌹","👏","🥀","✨","🎉"]);toast(pick(WAH))};
+$("uth").onclick=()=>{const f=$("frame");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");toast(pick(UTH))};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(fullText());toast("Copied to clipboard! 📋")}
+ catch(e){toast("Copy nahi hua, manually select karein 🙏")}};
+$("share").onclick=()=>window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(fullText()),"_blank");
+</script>
+</body>
+</html>
